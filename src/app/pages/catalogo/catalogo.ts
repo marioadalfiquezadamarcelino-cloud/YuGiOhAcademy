@@ -22,6 +22,17 @@ export class Catalogo {
   busqueda = '';
   tipoSeleccionado = 'Todas';
 
+  // Indica si hay algún filtro activo.
+get hayFiltrosActivos(): boolean {
+  return this.busqueda.trim() !== '' ||
+    this.tipoSeleccionado !== 'Todas';
+}
+
+// Devuelve el nombre del tipo seleccionado.
+get nombreTipoSeleccionado(): string {
+  return this.tipoSeleccionado;
+}
+
   cartas: Carta[] = [
     {
       id: 1,
@@ -105,8 +116,27 @@ export class Catalogo {
     this.tipoSeleccionado = elemento.value;
   }
 
+// Eliminar solamente la búsqueda por nombre.
+limpiarBusqueda(): void {
+  this.busqueda = '';
+}
+
+// Eliminar solamente el filtro de tipo.
+limpiarTipo(): void {
+  this.tipoSeleccionado = 'Todas';
+}
+
+// Eliminar todos los filtros.
+limpiarFiltros(): void {
+  this.busqueda = '';
+  this.tipoSeleccionado = 'Todas';
+}
+
   imagenNoDisponible(evento: Event): void {
-    const imagen = evento.target as HTMLImageElement;
-    imagen.alt = 'Imagen de carta no disponible';
-  }
+  const imagen = evento.target as HTMLImageElement;
+
+  imagen.style.display = 'none';
+
+  imagen.parentElement?.classList.add('imagen-error');
+}
 }

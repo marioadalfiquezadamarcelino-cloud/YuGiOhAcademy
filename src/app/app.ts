@@ -44,6 +44,7 @@ export class App implements OnInit {
     });
   }
 
+    
   cargarUsuario(): void {
     const token = localStorage.getItem('token');
     const usuarioGuardado = localStorage.getItem('usuario');

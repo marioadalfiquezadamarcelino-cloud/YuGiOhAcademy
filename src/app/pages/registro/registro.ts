@@ -83,6 +83,8 @@ export class Registro {
 
     this.cargando = true;
 
+    console.log('2. Enviando petición de registro al servidor');
+
     this.authService.registrar({
       nombre: this.nombre.trim(),
       correo: this.correo.trim(),
@@ -100,6 +102,7 @@ export class Registro {
         this.aceptarCondiciones = false;
 
         this.cargando = false;
+          console.log('3. Respuesta recibida:', respuesta);
       },
 
       error: (error) => {
@@ -108,6 +111,7 @@ export class Registro {
           'No se pudo completar el registro. Inténtalo de nuevo.';
 
         this.cargando = false;
+          console.error('Error en el registro:', error);
       }
 
     });

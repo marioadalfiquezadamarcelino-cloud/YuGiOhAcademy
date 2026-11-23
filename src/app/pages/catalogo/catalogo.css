@@ -86,6 +86,71 @@
   color: var(--texto-secundario);
 }
 
+/* FILTROS ACTIVOS */
+
+.filtros-activos {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.titulo-filtros {
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+.filtro-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--fondo);
+  border: 1px solid var(--color-acento);
+  border-radius: 20px;
+  color: var(--texto);
+  font-size: 13px;
+}
+
+.filtro-etiqueta button {
+  border: none;
+  background: transparent;
+  color: var(--texto);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.filtro-etiqueta button:hover {
+  color: var(--color-acento);
+}
+
+.limpiar-todos {
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  color: var(--texto);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.limpiar-todos:hover {
+  background: var(--fondo-tarjeta-hover);
+  border-color: var(--color-acento);
+}
+
+/* ACCESIBILIDAD: NAVEGACIÓN CON TECLADO */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
 /* REJILLA DE CARTAS */
 
 .rejilla-cartas {
@@ -132,6 +197,22 @@
   object-fit: contain;
 }
 
+/* IMAGEN NO DISPONIBLE */
+
+.imagen-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen-error::after {
+  content: "Imagen de carta no disponible";
+  color: var(--texto-secundario);
+  font-size: 14px;
+  text-align: center;
+  padding: 15px;
+}
 /* INFORMACIÓN DE LAS CARTAS */
 
 .contenido-carta {
@@ -196,6 +277,28 @@
 
 .sin-resultados p {
   color: var(--texto-secundario);
+}
+
+.boton-limpiar {
+  margin-top: 15px;
+  padding: 11px 18px;
+  background: var(--color-acento);
+  border: none;
+  border-radius: 7px;
+  color: var(--texto-boton);
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.boton-limpiar:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.boton-limpiar:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
 }
 
 /* TABLET */
