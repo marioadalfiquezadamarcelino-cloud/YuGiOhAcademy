@@ -9,21 +9,39 @@
     </p>
   </header>
 
-  <section class="perfil">
-    <div class="avatar">Y</div>
+  
+<section class="perfil">
+  <div class="avatar">
+    {{ usuario ? usuario.nombre.charAt(0).toUpperCase() : 'Y' }}
+  </div>
 
-    <div class="perfil-info">
+  <div class="perfil-info">
+    @if (usuario) {
+      <h2>¡Bienvenido, {{ usuario.nombre }}!</h2>
+      <p>
+        Has iniciado sesión correctamente.
+        Continúa aprendiendo y mejorando tus conocimientos.
+      </p>
+    } @else {
       <h2>Tu espacio de duelista</h2>
       <p>
         Explora la academia y descubre los recursos disponibles
         para mejorar tus conocimientos.
       </p>
-    </div>
+    }
+  </div>
 
+  @if (usuario) {
+    <a routerLink="/perfil" class="boton boton-secundario">
+      Mi perfil
+    </a>
+  } @else {
     <a routerLink="/login" class="boton boton-secundario">
       Iniciar sesión
     </a>
-  </section>
+  }
+</section>
+
 
   <section class="accesos">
     <h2>Explora la academia</h2>
