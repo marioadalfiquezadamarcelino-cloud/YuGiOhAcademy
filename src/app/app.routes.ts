@@ -1,6 +1,7 @@
 
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth.guard';
+import { GestionarCartas } from './pages/gestionar-cartas/gestionar-cartas';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -54,6 +55,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/perfil/perfil').then(m => m.Perfil)
   },
+  
+  {
+  path: 'gestionar-cartas',
+  component: GestionarCartas
+},
 
   { path: '**', redirectTo: 'inicio' }
 ];

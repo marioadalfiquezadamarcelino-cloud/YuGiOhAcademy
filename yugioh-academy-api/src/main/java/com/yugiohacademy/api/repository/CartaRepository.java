@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import com.yugiohacademy.api.entity.Carta;
 
+// Componente que tiene Acceso a los datos del Spring
 @Repository
 public interface CartaRepository extends JpaRepository<Carta, Integer> {
 

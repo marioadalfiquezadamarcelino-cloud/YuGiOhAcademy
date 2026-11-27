@@ -24,16 +24,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 this.jwtService = jwtService;
         }
 
+        // Determina si el filtro debe ejecutarse para una determinada petición.
         @Override
         protected boolean shouldNotFilter(HttpServletRequest request) {
-
+                // Obtiene la ruta solicitada por el cliente.
                 String ruta = request.getServletPath();
+
+                // No aplica el filtro de autenticación en:
 
                 return ruta.equals("/api/auth/registro")
                                 || ruta.equals("/api/auth/login")
                                 || request.getMethod().equals("OPTIONS");
         }
 
+        // Ejecuta el proceso de comprobación del token JWT.
+        // Se ejecuta una sola vez por petición dentro de este filtro.
         @Override
         protected void doFilterInternal(
                         HttpServletRequest request,
@@ -43,9 +48,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 String authorizationHeader = request.getHeader("Authorization");
 
+                // Comprueba que el encabezado existe y que contiene el prefijo Bearer.
+
                 if (authorizationHeader != null
                                 && authorizationHeader.startsWith("Bearer ")) {
-
+                        // Extrae el token JWT eliminando los primeros 7 caracteres ("Bearer ").
                         String token = authorizationHeader.substring(7);
 
                         if (jwtService.validarToken(token)
@@ -54,6 +61,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                                 String correo = jwtService.obtenerCorreo(token);
 
+                                // Crea un objeto de autenticación con:
                                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                                                 correo,
                                                 null,
@@ -62,12 +70,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                 authentication.setDetails(
                                                 new WebAuthenticationDetailsSource()
                                                                 .buildDetails(request));
-
+                                // Guarda la autenticación en el contexto de seguridad
                                 SecurityContextHolder.getContext()
                                                 .setAuthentication(authentication);
                         }
                 }
 
+                // Continúa con el siguiente filtro de la cadena de seguridad
                 filterChain.doFilter(request, response);
         }
 }

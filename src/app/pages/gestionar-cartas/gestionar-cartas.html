@@ -1,0 +1,155 @@
+<div class="gestionar-container">
+
+    <h1>Gestionar cartas</h1>
+    <p>Desde aquí puedes registrar, modificar y eliminar cartas de la base de datos.</p>
+
+    <!-- Mensajes de éxito o error -->
+    @if (mensaje) {
+    <div class="mensaje-exito">
+        {{ mensaje }}
+    </div>
+    }
+
+    @if (error) {
+    <div class="mensaje-error">
+        {{ error }}
+    </div>
+    }
+
+    <!-- Formulario para registrar o modificar cartas -->
+    <section class="formulario">
+
+        <h2>{{ editando ? 'Modificar carta' : 'Registrar nueva carta' }}</h2>
+
+        <form (ngSubmit)="guardarCarta()">
+
+            <!-- Nombre de la carta -->
+            <label for="nombre">Nombre:</label>
+            <input id="nombre" type="text" name="nombre" [(ngModel)]="formulario.nombre" required>
+
+            <!-- Descripción -->
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" name="descripcion" [(ngModel)]="formulario.descripcion" required></textarea>
+
+            <!-- Tipo de carta -->
+            <label for="idTipo">Tipo de carta:</label>
+            <select id="idTipo" name="idTipo" [(ngModel)]="formulario.idTipo" required>
+                <option [ngValue]="1">Monstruo</option>
+                <option [ngValue]="2">Mágica</option>
+                <option [ngValue]="3">Trampa</option>
+            </select>
+
+            <!-- Atributo -->
+            <label for="atributo">Atributo:</label>
+            <input id="atributo" type="text" name="atributo" [(ngModel)]="formulario.atributo">
+
+            <!-- Tipo de monstruo -->
+            <label for="tipoMonstruo">Tipo de monstruo:</label>
+            <input id="tipoMonstruo" type="text" name="tipoMonstruo" [(ngModel)]="formulario.tipoMonstruo">
+
+            <!-- Nivel -->
+            <label for="nivel">Nivel:</label>
+            <input id="nivel" type="number" name="nivel" [(ngModel)]="formulario.nivel" min="0">
+
+            <!-- Ataque -->
+            <label for="atk">Ataque:</label>
+            <input id="atk" type="number" name="atk" [(ngModel)]="formulario.atk" min="0">
+
+            <!-- Defensa -->
+            <label for="def">Defensa:</label>
+            <input id="def" type="number" name="def" [(ngModel)]="formulario.def" min="0">
+
+            <!-- URL de la imagen -->
+            <label for="urlImagen">URL de la imagen:</label>
+            <input id="urlImagen" type="text" name="urlImagen" [(ngModel)]="formulario.urlImagen">
+
+            <!-- Botones del formulario -->
+            <div class="botones-formulario">
+
+                <button type="submit">
+                    {{ editando ? 'Guardar cambios' : 'Registrar carta' }}
+                </button>
+
+                <button type="button" (click)="limpiarFormulario()">
+                    Limpiar
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Listado de cartas registradas -->
+    <section class="listado">
+
+        <h2>Cartas registradas</h2>
+
+        @if (cargando) {
+        <p>Cargando cartas...</p>
+        } @else {
+
+        @if (cartas.length > 0) {
+
+        <div class="cartas-grid">
+
+            @for (carta of cartas; track carta.idCarta) {
+
+            <article class="carta-item">
+
+                <!-- Imagen de la carta -->
+                @if (carta.urlImagen) {
+                <img [src]="carta.urlImagen" [alt]="carta.nombre">
+                }
+
+                <!-- Información de la carta -->
+                <h3>{{ carta.nombre }}</h3>
+
+                <p>
+                    <strong>Tipo:</strong>
+                    {{ carta.tipoCarta?.nombre }}
+                </p>
+
+                <p>
+                    <strong>Atributo:</strong>
+                    {{ carta.atributo }}
+                </p>
+
+                <p>
+                    <strong>Ataque:</strong>
+                    {{ carta.atk }}
+                </p>
+
+                <p>
+                    <strong>Defensa:</strong>
+                    {{ carta.def }}
+                </p>
+
+                <!-- Acciones disponibles -->
+                <div class="botones-carta">
+
+                    <button type="button" (click)="prepararEdicion(carta)">
+                        Modificar
+                    </button>
+
+                    <button type="button" (click)="eliminarCarta(carta.idCarta)">
+                        Eliminar
+                    </button>
+
+                </div>
+
+            </article>
+
+            }
+
+        </div>
+
+        } @else {
+        <p>No hay cartas registradas.</p>
+        }
+
+        }
+
+    </section>
+
+</div>

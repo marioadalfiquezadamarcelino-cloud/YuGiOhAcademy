@@ -1,0 +1,202 @@
+/* Contenedor principal de la página */
+.gestionar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    color: var(--texto);
+}
+
+/* Título principal */
+.gestionar-container h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Texto introductorio */
+.gestionar-container>p {
+    text-align: center;
+    color: var(--texto-secundario);
+    margin-bottom: 30px;
+}
+
+/* Formulario y listado */
+.formulario,
+.listado {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+/* Títulos de las secciones */
+.formulario h2,
+.listado h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Organización del formulario */
+.formulario form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+}
+
+/* Etiquetas */
+.formulario label {
+    font-weight: bold;
+    align-self: end;
+}
+
+/* Campos de texto y selección */
+.formulario input,
+.formulario textarea,
+.formulario select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 14px;
+}
+
+/* Permite que la descripción ocupe todo el ancho */
+.formulario textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Botones del formulario */
+.botones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* Estilo general de los botones */
+.botones-formulario button,
+.botones-carta button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+/* Efecto al pasar el ratón */
+.botones-formulario button:hover,
+.botones-carta button:hover {
+    opacity: 0.8;
+}
+
+/* Botones del formulario */
+.botones-formulario button:first-child {
+    background: var(--color-acento);
+    color: white;
+}
+
+.botones-formulario button:last-child {
+    background: #666;
+    color: white;
+}
+
+/* Cuadrícula de cartas */
+.cartas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjeta individual */
+.carta-item {
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Imagen de la carta */
+.carta-item img {
+    width: 100%;
+    max-width: 160px;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* Nombre de la carta */
+.carta-item h3 {
+    margin: 8px 0 15px;
+}
+
+/* Información de la carta */
+.carta-item p {
+    text-align: left;
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+/* Botones de modificar y eliminar */
+.botones-carta {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* Botón modificar */
+.botones-carta button:first-child {
+    background: var(--color-acento);
+    color: white;
+}
+
+/* Botón eliminar */
+.botones-carta button:last-child {
+    background: #c62828;
+    color: white;
+}
+
+/* Mensajes de éxito y error */
+.mensaje-exito,
+.mensaje-error {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.mensaje-exito {
+    background: #d4edda;
+    color: #155724;
+}
+
+.mensaje-error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 650px) {
+    .formulario form {
+        grid-template-columns: 1fr;
+    }
+
+    .botones-formulario {
+        grid-column: 1;
+        flex-direction: column;
+    }
+
+    .botones-formulario button {
+        width: 100%;
+    }
+
+    .gestionar-container {
+        padding: 20px 12px;
+    }
+}
