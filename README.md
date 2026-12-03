@@ -1,155 +1,221 @@
 # Yu-Gi-Oh! Academy
 
+Aplicación web y móvil para consultar información del juego de cartas Yu-Gi-Oh! y gestionar cartas mediante cuentas de usuario.
+
+El proyecto está desarrollado con Angular, Java y Spring Boot, MariaDB y una aplicación Android con Kotlin y Jetpack Compose. El backend expone una API REST utilizada por el frontend web y la aplicación móvil.
+
+## Índice
+
+1. [Descripción del proyecto](#1-descripción-del-proyecto)
+2. [Tecnologías utilizadas](#2-tecnologías-utilizadas)
+3. [Arquitectura y estructura](#3-arquitectura-y-estructura)
+4. [Funcionalidades](#4-funcionalidades)
+5. [Base de datos](#5-base-de-datos)
+6. [Backend: Spring Boot](#6-backend-spring-boot)
+7. [Frontend web: Angular](#7-frontend-web-angular)
+8. [Aplicación Android](#8-aplicación-android)
+9. [Seguridad y control de propiedad](#9-seguridad-y-control-de-propiedad)
+10. [Requisitos del entorno](#10-requisitos-del-entorno)
+11. [Puesta en marcha](#11-puesta-en-marcha)
+12. [Documentación](#12-documentación)
+13. [Estado del proyecto](#13-estado-del-proyecto)
+14. [Autoría](#14-autoría)
+
+---
+
 ## 1. Descripción del proyecto
 
 Yu-Gi-Oh! Academy es una aplicación web y móvil dedicada al universo del juego de cartas Yu-Gi-Oh!.
 
-El proyecto tiene como objetivo ofrecer una plataforma donde los usuarios puedan consultar información sobre cartas, tipos de cartas, invocaciones, reglas y estrategias del juego.
+Su objetivo es ofrecer una plataforma desde la que se pueda consultar información sobre cartas, tipos de cartas, invocaciones, reglas y estrategias. Además, los usuarios registrados pueden gestionar sus propias cartas.
 
-El desarrollo está dividido en tres partes principales:
+El sistema está compuesto por tres aplicaciones principales:
 
-- **Frontend web:** desarrollado con Angular.
-- **Backend:** desarrollado con Java y Spring Boot.
-- **Aplicación móvil:** proyecto Android desarrollado con Kotlin.
+- **Frontend web:** interfaz desarrollada con Angular.
+- **Backend:** API REST desarrollada con Java y Spring Boot.
+- **Aplicación móvil:** aplicación Android desarrollada con Kotlin y Jetpack Compose.
 
-La información se almacena en una base de datos MariaDB y se comunica mediante una API REST.
+La información se almacena en MariaDB. El backend centraliza el acceso a los datos y aplica las reglas de autenticación y autorización.
 
 ## 2. Tecnologías utilizadas
 
 | Tecnología | Utilización |
 |---|---|
-| Angular | Desarrollo del frontend web. |
-| TypeScript | Programación del frontend. |
-| HTML y CSS | Estructura y diseño de las interfaces. |
-| Java | Desarrollo del backend. |
-| Spring Boot | Creación de la API REST. |
-| Spring Data JPA | Acceso a la base de datos. |
-| Spring Security | Seguridad y autenticación. |
-| JWT | Gestión de tokens de autenticación. |
+| Angular 22 | Desarrollo de la aplicación web. |
+| TypeScript | Lógica del frontend. |
+| HTML y CSS | Estructura y presentación de las interfaces. |
+| Java | Lenguaje del backend. |
+| Spring Boot | Desarrollo de la API REST. |
+| Spring Data JPA / Hibernate | Persistencia y acceso a la base de datos. |
+| Spring Security | Autenticación y protección de endpoints. |
+| JWT | Autenticación mediante tokens. |
+| BCrypt | Hash de contraseñas. |
 | MariaDB | Sistema gestor de bases de datos. |
-| Maven | Gestión de dependencias y compilación. |
-| Android Studio | Desarrollo de la aplicación móvil. |
-| Kotlin | Lenguaje de programación para Android. |
-| XML Views | Diseño de interfaces Android. |
-| Jetpack Compose | Desarrollo de una de las interfaces Android. |
+| Maven | Gestión de dependencias y compilación del backend. |
+| Android Studio | Entorno de desarrollo Android. |
+| Kotlin | Lenguaje de programación Android. |
+| Jetpack Compose | Construcción de interfaces Android. |
+| Retrofit | Comunicación HTTP de Android con la API REST. |
+| Git y GitHub | Control de versiones y alojamiento del código. |
 
-## 3. Frontend web: Angular
+### Versiones del entorno de desarrollo comprobadas
 
-Se ha desarrollado la estructura inicial de la aplicación web utilizando Angular.
+Las siguientes versiones corresponden al entorno utilizado durante el desarrollo:
 
-El proyecto cuenta con el nombre Yu-Gi-Oh! Academy y una navegación organizada mediante rutas.
+| Herramienta | Versión |
+|---|---|
+| Eclipse Temurin OpenJDK | 25.0.4.1 LTS |
+| Node.js | 26.13.0 |
+| Angular CLI | 22.2.4 |
+| Angular | 22.2.3 |
+| npm | 12.2.1, según `npm -v` |
 
-### Secciones principales
+La versión de Java efectiva para compilar el backend debe coincidir con la configuración del proyecto Maven. Si se utiliza otro equipo, se recomienda revisar también `pom.xml` y la configuración de Gradle del proyecto Android.
 
-- **Inicio:** página principal de la aplicación.
-- **Catálogo:** sección dedicada a las cartas.
-- **Guías:** información y contenido de aprendizaje.
-- **Estrategias:** información sobre estrategias del juego.
-- **Ayuda:** apartado de ayuda.
-- **Login:** acceso de los usuarios.
+## 3. Arquitectura y estructura
 
-También se ha trabajado en el diseño visual de la aplicación y en la navegación entre sus diferentes secciones.
+La comunicación general del sistema funciona de la siguiente manera:
 
-## 4. Diseño de la aplicación
+1. El usuario utiliza la aplicación web Angular o la aplicación Android.
+2. La aplicación cliente envía peticiones HTTP a la API REST.
+3. Spring Boot recibe las peticiones y ejecuta la lógica correspondiente.
+4. Spring Security comprueba la autenticación y los permisos cuando el endpoint lo requiere.
+5. Spring Data JPA accede a MariaDB.
+6. El backend devuelve una respuesta a la aplicación cliente.
 
-Se ha realizado un prototipo de la aplicación utilizando Figma.
+### Carpetas principales
 
-Se han trabajado diferentes pantallas y propuestas de diseño:
+La organización del proyecto incluye los siguientes componentes:
 
-- Página de inicio.
-- Catálogo de cartas.
-- Estrategias.
-- Guías.
-- Ayuda y perfil.
+```text
+YuGiOhAcademy/
+├── yugioh-academy-api/     # Backend Spring Boot
+└── YuGiOh-Academy/         # Frontend Angular
+
+YugiohAcademyTestAPI/       # Proyecto de aplicación Android
+```
+
+La ubicación física de la aplicación Android puede variar según cómo se haya descargado o abierto el proyecto.
+
+## 4. Funcionalidades
+
+### Aplicación web
+
+La aplicación web incluye las siguientes secciones y funcionalidades:
+
+- **Inicio:** página principal y navegación por la aplicación.
+- **Catálogo:** consulta pública de las cartas disponibles.
+- **Detalle de carta:** consulta de la información individual de una carta.
+- **Registro:** creación de una cuenta de usuario.
+- **Inicio de sesión:** autenticación mediante correo y contraseña.
+- **Gestionar cartas:** registro, modificación y eliminación de las cartas propias.
+- **Estrategias:** consulta de la información de estrategias.
+- **Guías:** acceso al contenido de aprendizaje.
+- **Ayuda:** preguntas frecuentes e información de ayuda.
+- **Perfil:** consulta de los datos del usuario autenticado.
+- **Modo claro y modo oscuro:** cambio de apariencia visual.
+
+### Gestión de cartas
+
+Los usuarios autenticados pueden:
+
+- Registrar cartas.
+- Consultar las cartas que les pertenecen en la sección de gestión.
+- Modificar sus propias cartas.
+- Eliminar sus propias cartas.
+
+El catálogo general es público. La gestión privada utiliza el endpoint específico de las cartas del usuario autenticado.
+
+### Aplicación Android
+
+El proyecto Android se comunica con la API REST mediante Retrofit. Entre las funcionalidades trabajadas se encuentran:
+
 - Inicio de sesión.
+- Recuperación de la información del perfil.
+- Consulta de cartas.
+- Gestión de cartas.
+- Búsqueda y filtrado de cartas.
+- Acceso a recursos de estrategias, reglas y tipos de invocación disponibles en la API.
 
-También se han planteado elementos de diseño como el modo oscuro, botones, formularios, mensajes de error y confirmaciones.
+Las operaciones disponibles dependen de la pantalla y del recurso implementado en la versión Android del proyecto.
 
-## 5. Base de datos: MariaDB
+## 5. Base de datos
 
-Se ha creado la base de datos `yugioh_academy` en MariaDB.
+La base de datos utilizada se denomina:
+
+```text
+yugioh_academy
+```
+
+Se gestiona mediante MariaDB.
 
 ### Tablas principales
 
 | Tabla | Descripción |
 |---|---|
-| carta | Almacena información de las cartas. |
-| tipo_carta | Contiene los tipos de cartas. |
-| estrategia | Almacena las estrategias del juego. |
-| carta_estrategia | Relaciona cartas y estrategias. |
-| tipo_invocacion | Contiene los tipos de invocación. |
-| carta_invocacion | Relaciona cartas y tipos de invocación. |
-| regla | Almacena las reglas del juego. |
-| usuario | Almacena los usuarios registrados. |
+| `usuario` | Almacena las cuentas de usuario. |
+| `carta` | Almacena la información de las cartas y su propietario. |
+| `tipo_carta` | Contiene los tipos de cartas. |
+| `estrategia` | Almacena las estrategias. |
+| `carta_estrategia` | Relaciona cartas y estrategias. |
+| `tipo_invocacion` | Contiene los tipos de invocación. |
+| `carta_invocacion` | Relaciona cartas y tipos de invocación. |
+| `regla` | Almacena las reglas del juego. |
 
-### Tabla usuario
+### Relación entre cartas y usuarios
 
-Se ha incorporado una tabla para gestionar las cuentas de usuario con los siguientes campos:
+La tabla `carta` incorpora la referencia `id_usuario`, que identifica al usuario propietario de cada carta.
 
-- `id_usuario`: identificador del usuario.
-- `nombre`: nombre del usuario.
-- `correo`: correo electrónico único.
-- `contrasena`: contraseña almacenada mediante cifrado hash desde el backend.
-- `fecha_registro`: fecha de registro.
-- `activo`: estado de la cuenta.
+Esta relación permite que el backend determine qué cartas puede modificar o eliminar cada usuario.
 
-### Relaciones entre tablas
+### Relaciones entre cartas y estrategias
 
-El modelo de datos incluye relaciones entre cartas, tipos de cartas, invocaciones y estrategias.
+La relación entre `carta` y `estrategia` se gestiona mediante la tabla intermedia `carta_estrategia`.
 
-Destaca la relación muchos a muchos (N:M) entre `carta` y `estrategia`, que utiliza la tabla intermedia `carta_estrategia`.
+Esta tabla incluye información adicional sobre la relación, como la utilidad y el contexto de la estrategia para una carta.
 
-Esta tabla contiene los campos:
+### Relaciones entre cartas e invocaciones
 
-- `id_carta`.
-- `id_estrategia`.
-- `utilidad`.
-- `contexto`.
+La tabla `carta_invocacion` permite relacionar las cartas con los tipos de invocación y almacenar observaciones asociadas.
 
 ## 6. Backend: Spring Boot
 
-Se ha creado el proyecto backend con el nombre:
-
-`yugioh-academy-api`
-
-Se utiliza Java con Spring Boot para desarrollar los servicios que permiten conectar el frontend con MariaDB.
-
-### Configuración realizada
-
-- Configuración del proyecto Maven.
-- Conexión con MariaDB.
-- Configuración de Spring Data JPA.
-- Configuración de Spring Security.
-- Configuración de autenticación mediante JWT.
-- Configuración del servidor en el puerto 8080.
-
-### Estructura del backend
+El backend se encuentra en el proyecto:
 
 ```text
-com.yugiohacademy.api/
-├── config/
-│   └── SecurityConfig.java
-├── controller/
-│   ├── AuthController.java
-│   └── UsuarioController.java
-├── dto/
-│   ├── AuthResponse.java
-│   ├── LoginRequest.java
-│   └── RegistroRequest.java
-├── entity/
-│   └── Usuario.java
-├── repository/
-│   └── UsuarioRepository.java
-├── security/
-│   ├── JwtService.java
-│   └── JwtAuthenticationFilter.java
-└── service/
-    └── UsuarioService.java
+yugioh-academy-api
 ```
 
-### Autenticación y registro
+El paquete principal es:
 
-Se han preparado dos endpoints para gestionar las cuentas de usuario:
+```text
+com.yugiohacademy.api
+```
+
+El backend se encarga de:
+
+- Exponer los endpoints de la API REST.
+- Gestionar el registro y el inicio de sesión.
+- Validar los tokens JWT.
+- Consultar y modificar la información almacenada en MariaDB.
+- Aplicar las reglas de autorización.
+- Comprobar la propiedad de las cartas antes de modificarlas o eliminarlas.
+
+### Organización del backend
+
+El código se organiza en paquetes con responsabilidades diferenciadas:
+
+- `config`: configuración de Spring Security y de la aplicación.
+- `controller`: controladores que reciben las peticiones HTTP.
+- `dto`: objetos utilizados para transportar datos.
+- `entity`: entidades asociadas a las tablas de la base de datos.
+- `repository`: interfaces de acceso a datos.
+- `security`: servicios y filtros relacionados con JWT.
+- `service`: lógica de negocio.
+
+### Autenticación
+
+Los endpoints principales de autenticación son:
 
 | Método | Endpoint | Función |
 |---|---|---|
@@ -157,178 +223,221 @@ Se han preparado dos endpoints para gestionar las cuentas de usuario:
 | POST | `/api/auth/login` | Iniciar sesión. |
 | GET | `/api/usuarios/perfil` | Consultar el perfil autenticado. |
 
-Las contraseñas se procesan utilizando BCrypt y la autenticación utiliza tokens JWT.
+Las contraseñas se almacenan mediante hash BCrypt. Tras iniciar sesión correctamente, el backend proporciona un token JWT que se utiliza para acceder a los endpoints protegidos.
 
-## 7. Pruebas del backend
+### Endpoints de cartas
 
-Se ha comprobado el funcionamiento del servidor Spring Boot.
+Entre los endpoints de cartas se encuentran:
 
-El servidor se inicia correctamente en:
-
-```text
-http://localhost:8080
-```
-
-También se ha creado un archivo `pruebas-api.http` para realizar peticiones HTTP desde el entorno de desarrollo.
-
-### Prueba de registro
-
-Se ha realizado una petición POST al siguiente endpoint:
-
-```http
-POST http://localhost:8080/api/auth/registro
-Content-Type: application/json
-```
-
-Datos enviados:
-
-```json
-{
-  "nombre": "Usuario Prueba",
-  "correo": "prueba@yugiohacademy.com",
-  "contrasena": "YuGiOh123"
-}
-```
-
-**Resultado obtenido:**
-
-`201 Created`
-
-La respuesta confirma que el servidor ha procesado correctamente el registro del usuario y ha generado el token JWT.
-
-## 8. Aplicación Android: Kotlin
-
-Se ha creado un proyecto nuevo en Android Studio con el nombre:
-
-`YuGiOhAcademyTestAPI`
-
-El objetivo es desarrollar una aplicación móvil nativa que se conecte al backend Spring Boot y permita realizar operaciones CRUD.
-
-### Requisitos de desarrollo
-
-- Lenguaje Kotlin.
-- Mínimo tres actividades.
-- Dos actividades con interfaces XML Views.
-- Una actividad con Jetpack Compose.
-- Uso del patrón arquitectónico MVVM.
-- Conexión con la API REST.
-- Validación de los datos.
-
-### Actividades previstas
-
-**Actividad 1. Catálogo de cartas**
-
-- Consultar cartas.
-- Buscar cartas.
-- Crear cartas.
-- Modificar cartas.
-- Eliminar cartas.
-
-**Actividad 2. Gestión de estrategias**
-
-- Consultar estrategias.
-- Crear estrategias.
-- Modificar estrategias.
-- Eliminar estrategias.
-
-**Actividad 3. Gestión de cartas y estrategias**
-
-- Consultar asociaciones.
-- Asociar cartas con estrategias.
-- Modificar la utilidad y el contexto.
-- Eliminar asociaciones.
-
-## 9. API REST para el CRUD
-
-Se plantea desarrollar los siguientes endpoints para gestionar la relación muchos a muchos entre cartas y estrategias:
-
-| Método | Endpoint | Operación |
+| Método | Endpoint | Función |
 |---|---|---|
-| GET | `/api/cartas-estrategias` | Consultar asociaciones. |
-| POST | `/api/cartas-estrategias` | Crear asociaciones. |
-| PUT | `/api/cartas-estrategias/{idCarta}/{idEstrategia}` | Modificar asociaciones. |
-| DELETE | `/api/cartas-estrategias/{idCarta}/{idEstrategia}` | Eliminar asociaciones. |
+| GET | `/api/cartas` | Consultar el catálogo público. |
+| GET | `/api/cartas/{id}` | Consultar una carta por su identificador. |
+| GET | `/api/cartas/mis-cartas` | Consultar las cartas del usuario autenticado. |
+| POST | `/api/cartas` | Registrar una carta. |
+| PUT | `/api/cartas/{id}` | Actualizar una carta propia. |
+| DELETE | `/api/cartas/{id}` | Eliminar una carta propia. |
 
-Estos endpoints están previstos para su implementación en el backend.
+Los endpoints de modificación y eliminación comprueban que la carta pertenece al usuario autenticado.
 
-## 10. Estado actual del proyecto
+La API también dispone de recursos para estrategias, reglas, tipos de invocación y relaciones entre cartas, estrategias e invocaciones.
 
-### Trabajo realizado
+## 7. Frontend web: Angular
 
-- [x] Creación de la estructura inicial del frontend Angular.
-- [x] Configuración de las rutas principales de Angular.
-- [x] Diseño inicial de las secciones de la aplicación.
-- [x] Elaboración del prototipo en Figma.
-- [x] Creación de la base de datos `yugioh_academy`.
-- [x] Creación de las tablas principales de MariaDB.
-- [x] Incorporación de la tabla `usuario`.
-- [x] Creación del proyecto backend Spring Boot.
-- [x] Configuración de la conexión con MariaDB.
-- [x] Preparación de las entidades, repositorios y servicios de usuario.
-- [x] Configuración de Spring Security y JWT.
-- [x] Implementación de los endpoints de registro e inicio de sesión.
-- [x] Inicio correcto del servidor Spring Boot.
-- [x] Creación del proyecto Android `YuGiOhAcademyTestAPI`.
-- [x] Creación del archivo `pruebas-api.http`.
-- [x] Prueba de registro mediante POST.
-- [x] Comprobación de la respuesta HTTP `201 Created`.
-
-### Trabajo pendiente
-
-- [ ] Probar el inicio de sesión mediante POST.
-- [ ] Implementar los endpoints CRUD de cartas y estrategias.
-- [ ] Implementar los endpoints CRUD de la relación muchos a muchos.
-- [ ] Configurar las dependencias Android.
-- [ ] Preparar la arquitectura MVVM en Kotlin.
-- [ ] Crear las tres actividades Android.
-- [ ] Diseñar las interfaces XML Views.
-- [ ] Desarrollar la actividad con Jetpack Compose.
-- [ ] Conectar Android con Spring Boot.
-- [ ] Probar GET, POST, PUT y DELETE desde Android.
-- [ ] Realizar las validaciones de datos.
-- [ ] Completar las pruebas de funcionamiento.
-
-## 11. Ejecución del proyecto
-
-### Backend
-
-Desde la carpeta del proyecto Spring Boot:
-
-```bash
-./mvnw spring-boot:run
-```
-
-El servidor estará disponible en:
+El frontend se encuentra en la carpeta:
 
 ```text
-http://localhost:8080
+YuGiOh-Academy
 ```
 
-### Frontend Angular
+Está desarrollado con Angular y TypeScript.
 
-Desde la carpeta del proyecto Angular:
+La aplicación utiliza rutas para organizar sus diferentes páginas y servicios para comunicarse con el backend.
 
-```bash
-npm install
-ng serve
+### Servicios principales
+
+- `AuthService`: gestiona las operaciones de autenticación.
+- `CartaService`: realiza las peticiones relacionadas con las cartas.
+
+El servicio de cartas utiliza la API REST del backend, cuya dirección de desarrollo habitual es:
+
+```text
+http://localhost:8080/api/cartas
 ```
 
-La dirección de desarrollo habitual es:
+La aplicación web se ejecuta normalmente en:
 
 ```text
 http://localhost:4200
 ```
 
-### Android
+La autenticación utiliza el token JWT para realizar las peticiones que requieren identificar al usuario.
 
-1. Abrir `YuGiOhAcademyTestAPI` desde Android Studio.
-2. Configurar las dependencias.
-3. Iniciar el backend Spring Boot.
-4. Ejecutar la aplicación mediante un emulador o dispositivo Android.
+## 8. Aplicación Android
 
-**Nota:** Desde el emulador Android estándar, para acceder al servidor del ordenador se utilizará `http://10.0.2.2:8080` en lugar de `http://localhost:8080`.
+El proyecto Android se denomina:
 
-## 12. Autoría
+```text
+YugiohAcademyTestAPI
+```
+
+Está desarrollado con Kotlin y Jetpack Compose, y utiliza Retrofit para comunicarse con el backend.
+
+La aplicación incluye el acceso mediante credenciales y la comunicación con los recursos de la API, incluyendo el perfil y las cartas.
+
+### Dirección del backend
+
+La dirección base debe adaptarse al dispositivo desde el que se ejecuta la aplicación:
+
+- **Emulador Android estándar:** `http://10.0.2.2:8080/`
+- **Dispositivo físico:** `http://IP_LOCAL_DEL_ORDENADOR:8080/`
+
+En un dispositivo físico, el ordenador y el móvil deben estar conectados a la misma red y el firewall debe permitir la comunicación con el puerto 8080.
+
+La dirección IP local puede cambiar, por lo que debe comprobarse antes de configurar la conexión.
+
+## 9. Seguridad y control de propiedad
+
+Yu-Gi-Oh! Academy utiliza Spring Security y JWT para proteger las operaciones que requieren autenticación.
+
+Además, el backend incorpora un control de propiedad sobre las cartas.
+
+El funcionamiento es el siguiente:
+
+- Cualquier usuario puede consultar el catálogo público.
+- Para registrar una carta es necesario estar autenticado.
+- Al registrar una carta, el backend asigna automáticamente como propietario al usuario autenticado.
+- Cada usuario puede consultar sus propias cartas mediante `/api/cartas/mis-cartas`.
+- Cada usuario solamente puede modificar sus propias cartas.
+- Cada usuario solamente puede eliminar sus propias cartas.
+- Si un usuario intenta modificar o eliminar una carta que pertenece a otra cuenta, el backend rechaza la operación con una respuesta HTTP `403 Forbidden`.
+
+La comprobación de propiedad se realiza en el backend, por lo que no depende únicamente de los controles visuales del frontend.
+
+## 10. Requisitos del entorno
+
+Para trabajar con el proyecto se necesitan:
+
+- Windows 64 bits o un entorno compatible.
+- Java JDK compatible con la configuración Maven del backend.
+- Node.js y npm compatibles con la versión de Angular.
+- Angular CLI.
+- MariaDB.
+- Visual Studio Code para el frontend.
+- Un entorno de desarrollo Java para el backend.
+- Android Studio y Android SDK para la aplicación móvil.
+- Git para obtener el código fuente.
+
+### Versiones utilizadas durante el desarrollo
+
+- OpenJDK Temurin 25.0.4.1 LTS.
+- Node.js 26.13.0.
+- Angular CLI 22.2.4.
+- Angular 22.2.3.
+- npm 12.2.1, según la comprobación independiente con `npm -v`.
+
+Consulta el Manual de instalación para conocer los pasos de preparación y configuración del entorno.
+
+## 11. Puesta en marcha
+
+Los siguientes comandos muestran el procedimiento habitual de ejecución en Windows. Antes de iniciar las aplicaciones, MariaDB debe estar activo y la base de datos debe estar creada y configurada.
+
+### 11.1. Backend
+
+Abrir una terminal en la carpeta `yugioh-academy-api`.
+
+Si el proyecto incluye Maven Wrapper:
+
+```bat
+mvnw.cmd spring-boot:run
+```
+
+También se puede utilizar Maven instalado en el sistema:
+
+```bash
+mvn spring-boot:run
+```
+
+El backend utiliza el puerto:
+
+```text
+8080
+```
+
+### 11.2. Frontend
+
+Abrir una terminal en la carpeta `YuGiOh-Academy`.
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+Iniciar Angular:
+
+```bash
+ng serve
+```
+
+Abrir en el navegador:
+
+```text
+http://localhost:4200
+```
+
+### 11.3. Aplicación Android
+
+1. Abrir `YugiohAcademyTestAPI` desde Android Studio.
+2. Esperar a que finalice la sincronización de Gradle.
+3. Comprobar la dirección base de Retrofit.
+4. Asegurarse de que el backend está iniciado y es accesible.
+5. Seleccionar un emulador o dispositivo Android.
+6. Ejecutar la aplicación desde Android Studio.
+
+## 12. Documentación
+
+El proyecto dispone de documentación complementaria:
+
+- **Manual de instalación:** explica cómo preparar el entorno, configurar MariaDB, iniciar el backend, ejecutar Angular y preparar la aplicación Android.
+- **Manual de uso:** explica cómo navegar por la aplicación, registrarse, iniciar sesión, consultar cartas y utilizar las funcionalidades disponibles.
+
+Cuando los documentos estén incorporados al repositorio, se pueden enlazar desde aquí, por ejemplo:
+
+```text
+docs/Manual_de_instalacion.pdf
+docs/Manual_de_uso.pdf
+```
+
+Los nombres y rutas anteriores son una propuesta de organización. Deben coincidir con los nombres definitivos de los archivos añadidos al repositorio.
+
+## 13. Estado del proyecto
+
+### Funcionalidades implementadas y comprobadas
+
+- [x] Estructura y navegación principal del frontend Angular.
+- [x] Secciones de inicio, catálogo, guías, estrategias y ayuda.
+- [x] Registro e inicio de sesión.
+- [x] Autenticación mediante JWT.
+- [x] Conexión del backend Spring Boot con MariaDB.
+- [x] Consulta de cartas desde el backend.
+- [x] Consulta de los detalles de una carta.
+- [x] Registro de cartas.
+- [x] Actualización de cartas.
+- [x] Eliminación de cartas.
+- [x] Gestión de cartas asociadas al usuario autenticado.
+- [x] Control de propiedad en las operaciones de modificación y eliminación.
+- [x] Protección de endpoints mediante Spring Security.
+- [x] Corrección y comprobación del guardado de la descripción de las cartas.
+- [x] Proyecto Android con Kotlin y Jetpack Compose.
+- [x] Comunicación de Android con la API mediante Retrofit.
+- [x] Integración de operaciones de autenticación y consulta de recursos desde Android.
+
+### Mejoras y tareas de evolución
+
+El proyecto puede ampliarse con nuevas funcionalidades, mejoras de interfaz, pruebas automatizadas y documentación adicional. Las tareas futuras se incorporarán conforme se implementen y se compruebe su funcionamiento.
+
+## 14. Autoría
 
 Proyecto académico desarrollado como parte del ciclo formativo de Desarrollo de Aplicaciones Multiplataforma (DAM).
 
