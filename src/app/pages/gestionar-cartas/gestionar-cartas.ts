@@ -1,5 +1,5 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CartaService, Carta as CartaApi } from '../../services/carta.servece';
 
@@ -43,7 +43,12 @@ export class GestionarCartas implements OnInit {
   };
 
 
-  constructor(private cartaService: CartaService) { }
+  constructor(
+    private cartaService: CartaService,
+    private detector: ChangeDetectorRef
+  
+  
+  ) { }
 
 
   ngOnInit(): void {
@@ -56,7 +61,7 @@ export class GestionarCartas implements OnInit {
     this.error = '';
 
     // Llama al método del servicio que realiza una petición GET.
-    this.cartaService.obtenerTodas().subscribe({
+    this.cartaService.obtenerMisCartas().subscribe({
 
       // Se ejecuta cuando la API devuelve correctamente las cartas.
       next: (datos) => {
@@ -64,70 +69,95 @@ export class GestionarCartas implements OnInit {
         this.cargando = false;
       },
 
+
       // Se ejecuta si ocurre un error durante la consulta.
       error: (error) => {
-
-
         console.error('Error al consultar las cartas:', error);
+
         this.error = 'No se pudieron cargar las cartas.';
 
+        // Finaliza el indicador de carga.
         this.cargando = false;
       }
     });
   }
-
+  
   // Registra una carta nueva o actualiza una carta existente.
-  guardarCarta(): void {
+guardarCarta(): void {
 
+  console.log('========== FORMULARIO AL GUARDAR ==========');
+  console.log('Nombre:', this.formulario.nombre);
+  console.log('Descripción:', this.formulario.descripcion);
+  console.log('Formulario completo:', this.formulario);
 
-    this.mensaje = '';
-    this.error = '';
+  this.mensaje = '';
+  this.error = '';
 
-    // Este objeto se enviará al backend.
-    const datos: Partial<CartaApi> = {
+  // Datos que enviaremos al backend.
+  const datos: Partial<CartaApi> = {
+    nombre: this.formulario.nombre,
+    descripcion: this.formulario.descripcion,
+    atributo: this.formulario.atributo,
+    tipoMonstruo: this.formulario.tipoMonstruo,
+    nivel: this.formulario.nivel,
+    atk: this.formulario.atk,
+    def: this.formulario.def,
+    urlImagen: this.formulario.urlImagen,
+    tipoCarta: {
+      idTipo: this.formulario.idTipo
+    }
+  };
 
-      nombre: this.formulario.nombre,
-      descripcion: this.formulario.descripcion,
-      atributo: this.formulario.atributo,
-      tipoMonstruo: this.formulario.tipoMonstruo,
-      nivel: this.formulario.nivel,
-      atk: this.formulario.atk,
-      def: this.formulario.def,
-      urlImagen: this.formulario.urlImagen,
+  // Comprobaciones temporales.
+  console.log('Descripción del formulario:', this.formulario.descripcion);
+  console.log('Datos enviados:', datos);
+  
+alert(
+  'Nombre: ' + this.formulario.nombre +
+  '\nDescripción: ' + this.formulario.descripcion
+);
+  // Mostramos los datos justo antes de enviarlos al backend.
+console.log('========== ENVÍO DE CARTA ==========');
+console.log('¿Estamos editando?:', this.editando);
+console.log('Nombre:', datos.nombre);
+console.log('Descripción:', datos.descripcion);
+console.log('Objeto completo:', datos);
+console.log('====================================');
 
-      tipoCarta: {
-        idTipo: this.formulario.idTipo
-      }
-    };
+// Elegimos entre actualizar o registrar.
+const peticion = this.editando && this.idCartaEditando !== null
+  ? this.cartaService.actualizar(this.idCartaEditando, datos)
+  : this.cartaService.registrar(datos);
 
-    // Comprueba si estamos editando una carta.
-    const peticion = this.editando && this.idCartaEditando !== null
-      ? this.cartaService.actualizar(this.idCartaEditando, datos)
-      : this.cartaService.registrar(datos);
+  // Esperamos la respuesta del backend.
+  peticion.subscribe({
 
-    // Se suscribe a la respuesta del backend.
-    peticion.subscribe({
+    next: () => {
 
-      // Se ejecuta cuando el backend confirma la operación.
-      next: () => {
+      this.mensaje = this.editando
+        ? 'Carta actualizada correctamente.'
+        : 'Carta registrada correctamente.';
 
-        this.mensaje = this.editando
-          ? 'Carta actualizada correctamente.'
-          : 'Carta registrada correctamente.';
+      this.limpiarFormulario();
+      this.cargarCartas();
+    },
 
-        this.limpiarFormulario();
+    error: (error) => {
 
-        // Vuelve a consultar las cartas para actualizar el listado.
-        this.cargarCartas();
-      },
+      console.error('Error al guardar la carta:', error);
 
-
-      error: (error) => {
-        console.error('Error al guardar la carta:', error);
+      if (error.status === 403) {
+        this.error = this.editando
+          ? 'No tienes permiso para modificar esta carta.'
+          : 'No tienes permiso para registrar esta carta.';
+      } else {
         this.error = 'No se pudo guardar la carta.';
       }
-    });
-  }
+
+      this.detector.markForCheck();
+    }
+  });
+}
 
   // Prepara el formulario para modificar una carta seleccionada.
   prepararEdicion(carta: CartaApi): void {
@@ -173,11 +203,15 @@ export class GestionarCartas implements OnInit {
       },
 
       error: (error) => {
-
-
         console.error('Error al eliminar la carta:', error);
 
-        this.error = 'No se pudo eliminar la carta.';
+        // Comprobamos si el usuario no tiene permiso para eliminarla.
+        if (error.status === 403) {
+          this.error = 'No tienes permiso para eliminar esta carta.';
+        } else {
+          // Mostramos un mensaje genérico para otros errores.
+          this.error = 'No se pudo eliminar la carta.';
+        }
       }
     });
   }

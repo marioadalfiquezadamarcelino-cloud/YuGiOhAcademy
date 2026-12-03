@@ -1,3 +1,4 @@
+
 package com.yugiohacademy.api.entity;
 
 import jakarta.persistence.*;
@@ -11,9 +12,15 @@ public class Carta {
     @Column(name = "id_carta")
     private Integer idCarta;
 
+    // Relación con la tabla tipo_carta.
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_tipo", nullable = false)
     private TipoCarta tipoCarta;
+
+    // Relación con el usuario propietario de la carta.
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;
 
     @Column(name = "nombre", nullable = false, length = 150)
     private String nombre;
@@ -42,8 +49,7 @@ public class Carta {
     public Carta() {
     }
 
-    // Getters y setters
-
+    // Devuelve el identificador de la carta.
     public Integer getIdCarta() {
         return idCarta;
     }
@@ -52,12 +58,22 @@ public class Carta {
         this.idCarta = idCarta;
     }
 
+    // Devuelve y modifica el tipo de carta.
     public TipoCarta getTipoCarta() {
         return tipoCarta;
     }
 
     public void setTipoCarta(TipoCarta tipoCarta) {
         this.tipoCarta = tipoCarta;
+    }
+
+    // Devuelve y modifica el propietario.
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public String getNombre() {

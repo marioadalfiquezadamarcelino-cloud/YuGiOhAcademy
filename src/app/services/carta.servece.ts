@@ -33,22 +33,35 @@ export class CartaService {
   constructor(private http: HttpClient) {}
 
   // Recuperar el token JWT almacenado después del inicio de sesión.
-  private obtenerCabeceras(): HttpHeaders {
-    const token = localStorage.getItem('token');
+  // Recuperar el token JWT y preparar las cabeceras.
+private obtenerCabeceras(): HttpHeaders {
 
-    // Mostrar en consola si se ha recuperado el token.
-    console.log('Token recuperado:', token);
+  const token = localStorage.getItem('token');
 
-    // Enviar el token a Spring Boot.
-    return new HttpHeaders({
-      Authorization: `Bearer ${token}`
-    });
+  // Comprobar si existe un token.
+  if (!token) {
+    throw new Error('No hay una sesión iniciada.');
   }
+
+  // Enviar el token a Spring Boot.
+  return new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+}
 
   // Consultar todas las cartas.
   obtenerTodas(): Observable<Carta[]> {
     return this.http.get<Carta[]>(this.apiUrl);
   }
+
+  // Obtener únicamente las cartas del usuario autenticado.
+obtenerMisCartas(): Observable<Carta[]> {
+
+  return this.http.get<Carta[]>(`${this.apiUrl}/mis-cartas`, {
+    headers: this.obtenerCabeceras()
+  });
+
+}
 
   // Consultar una carta por su identificador.
   obtenerPorId(id: number): Observable<Carta> {

@@ -30,6 +30,7 @@
             <!-- Descripción -->
             <label for="descripcion">Descripción:</label>
             <textarea id="descripcion" name="descripcion" [(ngModel)]="formulario.descripcion" required></textarea>
+    
 
             <!-- Tipo de carta -->
             <label for="idTipo">Tipo de carta:</label>
@@ -104,12 +105,10 @@
 
                 <!-- Información de la carta -->
                 <h3>{{ carta.nombre }}</h3>
-
                 <p>
                     <strong>Tipo:</strong>
                     {{ carta.tipoCarta?.nombre }}
                 </p>
-
                 <p>
                     <strong>Atributo:</strong>
                     {{ carta.atributo }}

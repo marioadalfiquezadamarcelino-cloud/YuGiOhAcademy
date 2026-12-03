@@ -48,6 +48,8 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        .requestMatchers(HttpMethod.GET, "/api/cartas/mis-cartas")
+                        .authenticated()
                         // Registro e inicio de sesión públicos
                         .requestMatchers(HttpMethod.POST,
                                 "/api/auth/registro",
