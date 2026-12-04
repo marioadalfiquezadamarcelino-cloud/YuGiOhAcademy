@@ -50,6 +50,23 @@ public class CartaEstrategiaController {
         return ResponseEntity.ok(nuevaRelacion);
     }
 
+
+    // Actualizar una relación existente entre carta y estrategia.
+    @PutMapping("/{idCarta}/{idEstrategia}")
+    public ResponseEntity<CartaEstrategia> actualizar(
+            @PathVariable Integer idCarta,
+            @PathVariable Integer idEstrategia,
+            @RequestBody CartaEstrategia datosNuevos) {
+
+        CartaEstrategiaId id =
+                new CartaEstrategiaId(idCarta, idEstrategia);
+
+        return cartaEstrategiaService.actualizar(id, datosNuevos)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+
     // Eliminar una relación
     @DeleteMapping("/{idCarta}/{idEstrategia}")
     public ResponseEntity<Void> eliminar(
