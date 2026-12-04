@@ -402,14 +402,13 @@ El proyecto dispone de documentación complementaria:
 - **Manual de instalación:** explica cómo preparar el entorno, configurar MariaDB, iniciar el backend, ejecutar Angular y preparar la aplicación Android.
 - **Manual de uso:** explica cómo navegar por la aplicación, registrarse, iniciar sesión, consultar cartas y utilizar las funcionalidades disponibles.
 
-Cuando los documentos estén incorporados al repositorio, se pueden enlazar desde aquí, por ejemplo:
+## 📚 Documentación del proyecto
 
-```text
-docs/Manual_de_instalacion.pdf
-docs/Manual_de_uso.pdf
-```
+En este apartado se encuentran disponibles los manuales
+para instalar y utilizar Yu-Gi-Oh! Academy.
 
-Los nombres y rutas anteriores son una propuesta de organización. Deben coincidir con los nombres definitivos de los archivos añadidos al repositorio.
+- [Manual de instalación (PDF)](docs/Manual_de_instalacion.pdf)
+- [Manual de uso (PDF)](docs/Manual_de_uso.pdf)
 
 ## 13. Estado del proyecto
 
