@@ -404,16 +404,14 @@ El proyecto dispone de documentación complementaria:
 
 ## 📚 Documentación del proyecto
 
-En este apartado se encuentran disponibles los manuales
-para instalar y utilizar Yu-Gi-Oh! Academy.
+En este apartado se encuentran disponibles los manuales de Yu-Gi-Oh! Academy:
 
-- [Manual de instalación (PDF)](docs/Manual_de_instalacion.pdf)
-- [Manual de uso (PDF)](docs/Manual_de_uso.pdf)
-
+- [Manual de instalación (PDF)](Docs/MANUAL%20DE%20INSTALACIÓN.pdf)
+- [Manual de uso (PDF)](Docs/MANUAL%20DE%20USO.pdf)
 ## 13. Estado del proyecto
 
 ### Funcionalidades implementadas y comprobadas
-
+ 
 - [x] Estructura y navegación principal del frontend Angular.
 - [x] Secciones de inicio, catálogo, guías, estrategias y ayuda.
 - [x] Registro e inicio de sesión.
