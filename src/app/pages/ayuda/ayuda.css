@@ -108,6 +108,38 @@
   filter: brightness(1.1);
 }
 
+/* DOCUMENTACIÓN DE LA APLICACIÓN */
+.documentacion {
+  margin-top: 35px;
+  padding: 28px;
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  text-align: center;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.documentacion h2 {
+  margin: 12px 0;
+  color: var(--color-acento);
+  font-size: 1.7rem;
+}
+
+.documentacion > p:not(.etiqueta) {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--texto-secundario);
+  line-height: 1.8;
+}
+
+.documentacion-botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
 /* ACCESOS A LAS SECCIONES */
 .accesos {
   margin-top: 45px;
