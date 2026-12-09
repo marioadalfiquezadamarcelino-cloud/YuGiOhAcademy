@@ -327,3 +327,14 @@
     padding: 15px;
   }
 }
+  .documentacion {
+    padding: 20px;
+  }
+
+  .documentacion-botones {
+    flex-direction: column;
+  }
+
+  .documentacion-botones .boton {
+    width: 100%;
+  }
