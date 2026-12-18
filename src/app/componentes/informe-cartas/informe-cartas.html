@@ -1,0 +1,44 @@
+
+<section class="contenedor-informe">
+
+  <header class="cabecera">
+    <h1>Informe de cartas</h1>
+    <p>
+      Genera y consulta el informe estadístico de Yu-Gi-Oh! Academy.
+    </p>
+  </header>
+
+  <div class="acciones">
+    <button
+      type="button"
+      (click)="generarInforme()"
+      [disabled]="cargando">
+
+      {{ cargando ? 'Generando informe...' : 'Generar informe PDF' }}
+
+    </button>
+  </div>
+
+  <p class="error" *ngIf="error">
+    {{ error }}
+  </p>
+
+  <div class="visor-pdf" *ngIf="pdfUrlSegura">
+
+    <h2>Vista previa del informe</h2>
+
+    <iframe
+      [src]="pdfUrlSegura"
+      title="Vista previa del informe PDF">
+    </iframe>
+
+    <a
+      [href]="pdfUrl"
+      download="InformeCartas.pdf"
+      class="descargar">
+      Descargar informe PDF
+    </a>
+
+  </div>
+
+</section>

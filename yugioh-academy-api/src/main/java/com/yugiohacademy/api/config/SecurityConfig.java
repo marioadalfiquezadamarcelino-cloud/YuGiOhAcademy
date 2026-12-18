@@ -24,8 +24,7 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(
-            JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
@@ -39,41 +38,42 @@ public class SecurityConfig {
             throws Exception {
 
         http
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .csrf(AbstractHttpConfigurer::disable)
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
 
-                .csrf(AbstractHttpConfigurer::disable)
+                .requestMatchers(HttpMethod.GET, "/api/cartas/mis-cartas")
+                .authenticated()
 
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                // Registro e inicio de sesión públicos
+                .requestMatchers(HttpMethod.POST,
+                    "/api/auth/registro",
+                    "/api/auth/login")
+                .permitAll()
 
-                .authorizeHttpRequests(auth -> auth
+                // Consultas públicas
+                .requestMatchers(HttpMethod.GET,
+                    "/api/cartas/**",
+                    "/api/estrategias/**",
+                    "/api/tipos-cartas/**",
+                    "/api/tipos-invocacion/**",
+                    "/api/reglas/**",
+                    "/api/cartas-estrategias/**",
+                    "/api/cartas-invocaciones/**")
+                .permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/api/cartas/mis-cartas")
-                        .authenticated()
-                        // Registro e inicio de sesión públicos
-                        .requestMatchers(HttpMethod.POST,
-                                "/api/auth/registro",
-                                "/api/auth/login")
-                        .permitAll()
+                // Informes protegidos
+                .requestMatchers("/api/informes/**").authenticated()
 
-                        // Consultas públicas
-                        .requestMatchers(HttpMethod.GET,
-                                "/api/cartas/**",
-                                "/api/estrategias/**",
-                                "/api/tipos-cartas/**",
-                                "/api/tipos-invocacion/**",
-                                "/api/reglas/**",
-                                "/api/cartas-estrategias/**",
-                                "/api/cartas-invocaciones/**")
-                        .permitAll()
-
-                        // El resto requiere autenticación
-                        .anyRequest().authenticated())
-
-                // Filtro de autenticación JWT
-                .addFilterBefore(
-                        jwtAuthenticationFilter,
-                        UsernamePasswordAuthenticationFilter.class);
+                // El resto requiere autenticación
+                .anyRequest().authenticated()
+            )
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
 
         return http.build();
     }
@@ -83,18 +83,18 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOriginPatterns(
-                List.of("*"));
+        configuration.setAllowedOriginPatterns(List.of("*"));
 
         configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
         configuration.setAllowedHeaders(
-                List.of("Authorization", "Content-Type"));
+            List.of("Authorization", "Content-Type"));
 
         configuration.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", configuration);
 

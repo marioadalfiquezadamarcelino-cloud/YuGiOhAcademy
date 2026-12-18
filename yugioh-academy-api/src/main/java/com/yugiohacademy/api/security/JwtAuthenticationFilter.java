@@ -18,65 +18,65 @@ import java.util.Collections;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-        private final JwtService jwtService;
+    private final JwtService jwtService;
 
-        public JwtAuthenticationFilter(JwtService jwtService) {
-                this.jwtService = jwtService;
+    public JwtAuthenticationFilter(JwtService jwtService) {
+        this.jwtService = jwtService;
+    }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        String ruta = request.getServletPath();
+
+        return ruta.equals("/api/auth/registro")
+                || ruta.equals("/api/auth/login")
+                || request.getMethod().equals("OPTIONS");
+    }
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain)
+            throws ServletException, IOException {
+
+        String authorizationHeader = request.getHeader("Authorization");
+
+        // Mensajes temporales de depuración
+        System.out.println("RUTA SOLICITADA: " + request.getServletPath());
+        System.out.println("METODO: " + request.getMethod());
+        System.out.println("CABECERA AUTH PRESENTE: " + (authorizationHeader != null));
+
+        if (authorizationHeader != null
+                && authorizationHeader.startsWith("Bearer ")) {
+
+            System.out.println("TOKEN RECIBIDO CORRECTAMENTE");
+
+            String token = authorizationHeader.substring(7);
+
+            if (jwtService.validarToken(token)
+                    && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+                System.out.println("TOKEN JWT VÁLIDO");
+
+                String correo = jwtService.obtenerCorreo(token);
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                correo,
+                                null,
+                                Collections.emptyList());
+
+                authentication.setDetails(
+                        new WebAuthenticationDetailsSource()
+                                .buildDetails(request));
+
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+            }
         }
 
-        // Determina si el filtro debe ejecutarse para una determinada petición.
-        @Override
-        protected boolean shouldNotFilter(HttpServletRequest request) {
-                // Obtiene la ruta solicitada por el cliente.
-                String ruta = request.getServletPath();
-
-                // No aplica el filtro de autenticación en:
-
-                return ruta.equals("/api/auth/registro")
-                                || ruta.equals("/api/auth/login")
-                                || request.getMethod().equals("OPTIONS");
-        }
-
-        // Ejecuta el proceso de comprobación del token JWT.
-        // Se ejecuta una sola vez por petición dentro de este filtro.
-        @Override
-        protected void doFilterInternal(
-                        HttpServletRequest request,
-                        HttpServletResponse response,
-                        FilterChain filterChain)
-                        throws ServletException, IOException {
-
-                String authorizationHeader = request.getHeader("Authorization");
-
-                // Comprueba que el encabezado existe y que contiene el prefijo Bearer.
-
-                if (authorizationHeader != null
-                                && authorizationHeader.startsWith("Bearer ")) {
-                        // Extrae el token JWT eliminando los primeros 7 caracteres ("Bearer ").
-                        String token = authorizationHeader.substring(7);
-
-                        if (jwtService.validarToken(token)
-                                        && SecurityContextHolder.getContext()
-                                                        .getAuthentication() == null) {
-
-                                String correo = jwtService.obtenerCorreo(token);
-
-                                // Crea un objeto de autenticación con:
-                                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-                                                correo,
-                                                null,
-                                                Collections.emptyList());
-
-                                authentication.setDetails(
-                                                new WebAuthenticationDetailsSource()
-                                                                .buildDetails(request));
-                                // Guarda la autenticación en el contexto de seguridad
-                                SecurityContextHolder.getContext()
-                                                .setAuthentication(authentication);
-                        }
-                }
-
-                // Continúa con el siguiente filtro de la cadena de seguridad
-                filterChain.doFilter(request, response);
-        }
+        filterChain.doFilter(request, response);
+    }
 }

@@ -61,5 +61,18 @@ export const routes: Routes = [
   component: GestionarCartas
 },
 
+// Página privada: informe de cartas
+{
+  path: 'informes/cartas',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./componentes/informe-cartas/informe-cartas')
+      .then(m => m.InformeCartasComponent)
+},
+
   { path: '**', redirectTo: 'inicio' }
+
+
+
+
 ];

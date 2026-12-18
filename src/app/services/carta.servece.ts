@@ -93,5 +93,18 @@ obtenerMisCartas(): Observable<Carta[]> {
       { headers: this.obtenerCabeceras() }
     );
   }
+
+    // Generar el informe PDF mediante jsreport.
+  generarInformePDF(): Observable<Blob> {
+
+    return this.http.get(
+      'http://localhost:8080/api/informes/cartas/pdf',
+      {
+        headers: this.obtenerCabeceras(),
+        responseType: 'blob'
+      }
+    );
+
+  }
 }
  

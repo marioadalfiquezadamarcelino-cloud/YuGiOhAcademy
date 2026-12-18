@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository;
 
 import com.yugiohacademy.api.entity.Carta;
 
+
+import org.springframework.data.jpa.repository.Query;
+
 @Repository
 public interface CartaRepository extends JpaRepository<Carta, Integer> {
 
@@ -20,4 +23,15 @@ public interface CartaRepository extends JpaRepository<Carta, Integer> {
             Integer idCarta,
             Long idUsuario
     );
+
+    // Obtener el número de cartas agrupadas por tipo.
+@Query("""
+    SELECT tc.nombre, COUNT(c)
+    FROM Carta c
+    JOIN c.tipoCarta tc
+    GROUP BY tc.nombre
+    ORDER BY tc.nombre
+""")
+List<Object[]> contarCartasPorTipo();
+
 }
